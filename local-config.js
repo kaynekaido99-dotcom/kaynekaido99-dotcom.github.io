@@ -1,0 +1,1 @@
+window.LOCAL_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbws7oAhkPp8cONekfchIQeEcSppOukZqSozkwG5EeiJ2BsCy9TwWkOm4js0JoH9eAiC/exec';
