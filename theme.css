@@ -1,0 +1,431 @@
+/* System / Light / Dark switch + light-mode overrides. Dark is the site's default look. */
+
+/* ---------- the switch (icon-only pill) ---------- */
+.theme-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid rgb(63 63 70 / .8);
+    border-radius: 0.5rem;
+    background: rgb(24 24 27 / .6);
+}
+
+.theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 1.7rem;
+    border-radius: .6rem;
+    color: #a8a29e;
+    cursor: pointer;
+    transition: color .15s, background-color .15s;
+}
+
+.theme-btn svg {
+    width: 1.05rem;
+    height: 1.05rem;
+    flex: none;
+}
+
+.theme-btn:hover {
+    color: #f5f0e1;
+}
+
+.theme-btn[aria-pressed="true"] {
+    color: #f5f0e1;
+    background: rgb(255 255 255 / .1);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12);
+}
+
+.theme-btn:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 1px;
+    border-radius: 0.2rem;
+}
+
+/* ---------- placement: outside the profile card, mirroring the "Give it a Poke!" callout ---------- */
+main>.theme-float {
+    position: absolute;
+    margin-top: 0 !important;
+    z-index: 5;
+}
+
+/* Mobile / tablet: above the card, top-left (callout is top-right) */
+main>.theme-float {
+    top: 0.9rem;
+    left: 1rem;
+    flex-direction: row;
+}
+
+/* Desktop: vertical pill in the gap left of the card, level with the poke-count row */
+@media (min-width: 1280px) {
+    main>.theme-float {
+        top: 2rem;
+        left: auto;
+        right: 100%;
+        margin-right: .25rem;
+        flex-direction: column;
+        gap: 4px;
+        padding: 4px;
+    }
+
+    main>.theme-float .theme-btn {
+        width: 2.2rem;
+        height: 2.2rem;
+    }
+
+    main>.theme-float .theme-btn svg {
+        width: 1.2rem;
+        height: 1.2rem;
+    }
+}
+
+html {
+    transition: background-color .25s;
+}
+
+body {
+    transition: background-color .25s, color .25s;
+}
+
+/* ================= LIGHT MODE ================= */
+html[data-theme="light"] {
+    background-color: #f4f4f5;
+}
+
+html[data-theme="light"] body {
+    background-color: #f4f4f5 !important;
+    color: #18181b !important;
+    background-image: radial-gradient(rgba(0, 0, 0, .08) 1px, transparent 1px);
+}
+
+html[data-theme="light"] ::selection {
+    background: #bae6fd;
+    color: #0c4a6e;
+}
+
+/* surfaces */
+html[data-theme="light"] [class*="bg-[#121215]"],
+html[data-theme="light"] [class*="bg-gray-900"],
+html[data-theme="light"] [class*="bg-zinc-900"] {
+    background-color: rgb(255 255 255 / .92) !important;
+}
+
+html[data-theme="light"] [class*="bg-[#09090b]"] {
+    background-color: rgb(244 244 245 / .85) !important;
+}
+
+html[data-theme="light"] [class*="bg-zinc-950"] {
+    background-color: rgb(244 244 245 / .9) !important;
+}
+
+html[data-theme="light"] [class*="bg-gray-800"],
+html[data-theme="light"] [class*="bg-zinc-800"] {
+    background-color: #e4e4e7 !important;
+}
+
+html[data-theme="light"] [class*="hover:bg-zinc-800"]:hover,
+html[data-theme="light"] [class*="hover:bg-zinc-700"]:hover,
+html[data-theme="light"] [class*="hover:bg-gray-700"]:hover {
+    background-color: #d4d4d8 !important;
+}
+
+/* borders */
+html[data-theme="light"] [class*="border-zinc-800"],
+html[data-theme="light"] [class*="border-gray-800"],
+html[data-theme="light"] [class*="border-gray-700"],
+html[data-theme="light"] [class*="border-zinc-700"],
+html[data-theme="light"] [class*="divide-zinc-800"]>* {
+    border-color: #d4d4d8 !important;
+}
+
+/* text */
+html[data-theme="light"] .text-white,
+html[data-theme="light"] [class*="text-zinc-50"],
+html[data-theme="light"] [class*="text-zinc-100"],
+html[data-theme="light"] [class*="text-zinc-200"],
+html[data-theme="light"] [class*="text-gray-200"],
+html[data-theme="light"] [class*="hover:text-white"]:hover,
+html[data-theme="light"] [class*="hover:text-zinc-100"]:hover,
+html[data-theme="light"] [class*="group-hover:text-zinc-100"] {
+    color: #18181b !important;
+}
+
+html[data-theme="light"] [class*="text-zinc-300"],
+html[data-theme="light"] [class*="text-gray-300"],
+html[data-theme="light"] [class*="group-hover:text-zinc-300"] {
+    color: #3f3f46 !important;
+}
+
+html[data-theme="light"] [class*="text-zinc-400"],
+html[data-theme="light"] [class*="text-gray-400"] {
+    color: #52525b !important;
+}
+
+html[data-theme="light"] [class*="text-zinc-500"],
+html[data-theme="light"] [class*="text-gray-500"],
+html[data-theme="light"] [class*="text-zinc-600"] {
+    color: #71717a !important;
+}
+
+html[data-theme="light"] [class*="text-sky-300"],
+html[data-theme="light"] [class*="text-sky-400"],
+html[data-theme="light"] [class*="hover:text-sky-200"]:hover {
+    color: #0369a1 !important;
+}
+
+html[data-theme="light"] [class*="text-amber-300"],
+html[data-theme="light"] [class*="text-amber-400"] {
+    color: #b45309 !important;
+}
+
+html[data-theme="light"] [class*="text-emerald-400"],
+html[data-theme="light"] [class*="text-green-400"] {
+    color: #047857 !important;
+}
+
+html[data-theme="light"] [class*="text-rose-400"],
+html[data-theme="light"] [class*="text-red-400"] {
+    color: #be123c !important;
+}
+
+html[data-theme="light"] [class*="text-violet-400"],
+html[data-theme="light"] [class*="text-indigo-400"] {
+    color: #4f46e5 !important;
+}
+
+html[data-theme="light"] [class*="text-cyan-400"],
+html[data-theme="light"] [class*="text-blue-400"] {
+    color: #0e7490 !important;
+}
+
+html[data-theme="light"] [class*="fill-zinc-400"] {
+    fill: #52525b !important;
+}
+
+html[data-theme="light"] [class*="group-hover:fill-zinc-100"]:hover,
+html[data-theme="light"] .group:hover [class*="group-hover:fill-zinc-100"] {
+    fill: #18181b !important;
+}
+
+html[data-theme="light"] [class*="placeholder:text-zinc-600"]::placeholder {
+    color: #a1a1aa !important;
+}
+
+/* solid accent buttons keep light text */
+html[data-theme="light"] [class*="bg-sky-500"]:not([class*="bg-sky-500/"]) {
+    color: #fff !important;
+}
+
+/* header logo chip */
+html[data-theme="light"] header a[href="#profile"] {
+    color: #18181b !important;
+    background: #e4e4e7 !important;
+    border-color: #d4d4d8 !important;
+}
+
+/* custom classes from the stylesheets */
+html[data-theme="light"] .glass-badge {
+    background: rgb(255 255 255 / .85);
+    border-color: rgb(0 0 0 / .08);
+}
+
+html[data-theme="light"] .theme-switch {
+    background: rgb(255 255 255 / .85);
+    border-color: #d4d4d8;
+}
+
+html[data-theme="light"] .theme-btn {
+    color: #71717a;
+}
+
+html[data-theme="light"] .theme-btn:hover {
+    color: #18181b;
+}
+
+html[data-theme="light"] .theme-btn[aria-pressed="true"] {
+    color: #18181b;
+    background: rgb(0 0 0 / .07);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1);
+}
+
+html[data-theme="light"] .vcard {
+    background: rgb(255 255 255 / .9);
+    border-color: #d4d4d8;
+}
+
+html[data-theme="light"] .vcard:hover,
+html[data-theme="light"] .vcard:focus-visible {
+    background: #fff;
+}
+
+html[data-theme="light"] .vtitle {
+    color: #18181b;
+}
+
+html[data-theme="light"] .vdesc {
+    color: #52525b;
+}
+
+html[data-theme="light"] .tab,
+html[data-theme="light"] .chip,
+html[data-theme="light"] .pg-tab {
+    background: rgb(255 255 255 / .85);
+    border-color: #d4d4d8;
+    color: #52525b;
+}
+
+html[data-theme="light"] .tab[aria-selected="true"],
+html[data-theme="light"] .pg-tab[aria-pressed="true"] {
+    color: #0369a1;
+    background: rgb(14 165 233 / .14);
+}
+
+html[data-theme="light"] .vthumb {
+    background: #e4e4e7;
+}
+
+html[data-theme="light"] mark {
+    background: rgb(56 189 248 / .3);
+    color: #0c4a6e;
+}
+
+html[data-theme="light"] .pg-in,
+html[data-theme="light"] .pg-seg button {
+    background: #fff;
+    border-color: #d4d4d8;
+    color: #18181b;
+}
+
+html[data-theme="light"] .pg-lab {
+    color: #3f3f46;
+}
+
+html[data-theme="light"] .pg-code {
+    background: #fafafa;
+    border-color: #d4d4d8;
+    color: #3f3f46;
+}
+
+html[data-theme="light"] .pg-f {
+    border-color: #e4e4e7;
+}
+
+/* modals (project / player / resume) keep dark media backdrops; panels go light */
+html[data-theme="light"] .pm-overlay,
+html[data-theme="light"] .player {
+    background: rgba(24, 24, 27, .6);
+}
+
+html[data-theme="light"] .pm-panel,
+html[data-theme="light"] .player-panel {
+    background: #fff;
+    border-color: #d4d4d8;
+}
+
+html[data-theme="light"] .pm-title {
+    color: #18181b;
+}
+
+html[data-theme="light"] .pm-label,
+html[data-theme="light"] .pm-sub,
+html[data-theme="light"] .pm-count {
+    color: #71717a;
+}
+
+html[data-theme="light"] .pm-head,
+html[data-theme="light"] .pm-info,
+html[data-theme="light"] .pm-thumbs,
+html[data-theme="light"] .player-head {
+    border-color: #e4e4e7;
+}
+
+html[data-theme="light"] .pm-caption {
+    color: #27272a;
+}
+
+html[data-theme="light"] .pm-close {
+    background: #f4f4f5;
+    border-color: #d4d4d8;
+    color: #52525b;
+}
+
+html[data-theme="light"] .pm-close:hover {
+    background: #e4e4e7;
+    color: #18181b;
+}
+
+html[data-theme="light"] .player-close {
+    color: #18181b;
+}
+
+/* background canvases are drawn for dark: soften them on light */
+html[data-theme="light"] .nbg-canvas {
+    opacity: .35;
+    filter: invert(1) hue-rotate(180deg);
+}
+
+html[data-theme="light"] #particle-bg {
+    opacity: .6;
+}
+
+/* Keep the profile header dark when the rest of the page uses light mode. */
+html[data-theme="light"] .theme-keep-dark {
+    background-color: #121215 !important;
+    border-color: rgb(39 39 42 / .6) !important;
+    color: #f4f4f5 !important;
+}
+
+html[data-theme="light"] .theme-keep-dark .text-white {
+    color: #fff !important;
+}
+
+html[data-theme="light"] .theme-keep-dark [class*="text-zinc-400"] {
+    color: #a1a1aa !important;
+}
+
+/* Light-mode styling for the photos gallery and its launch button. */
+html[data-theme="light"] .media-panel {
+    background-color: #fff !important;
+    border-color: #d4d4d8 !important;
+    color: #18181b !important;
+    box-shadow: 0 24px 80px rgb(0 0 0 / .2);
+}
+
+html[data-theme="light"] .media-panel-header {
+    background-color: #fff;
+    border-color: #e4e4e7;
+}
+
+html[data-theme="light"] .media-panel .text-white,
+html[data-theme="light"] .media-panel [class*="text-zinc-50"] {
+    color: #18181b !important;
+}
+
+html[data-theme="light"] .media-panel [class*="text-zinc-400"] {
+    color: #52525b !important;
+}
+
+html[data-theme="light"] .media-panel [class*="text-zinc-500"] {
+    color: #71717a !important;
+}
+
+html[data-theme="light"] .media-panel .media-close {
+    color: #52525b;
+}
+
+html[data-theme="light"] .gallery-item {
+    background-color: #f4f4f5;
+    border-color: #d4d4d8;
+}
+
+html[data-theme="light"] button[data-gallery-open="photos"] {
+    background-color: #fff !important;
+    border-color: #d4d4d8 !important;
+}
+
+html[data-theme="light"] button[data-gallery-open="photos"]:hover {
+    background-color: #f4f4f5 !important;
+}
