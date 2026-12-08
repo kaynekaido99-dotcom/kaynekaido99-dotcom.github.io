@@ -9,6 +9,7 @@
     var KEY = 'portfolio-theme';
     var root = document.documentElement;
     var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var revealId = 0;
 
     function getPref() {
         try { var v = localStorage.getItem(KEY); if (v === 'light' || v === 'dark' || v === 'system') return v; } catch (e) { }
@@ -31,9 +32,46 @@
         window.dispatchEvent(new CustomEvent('themechange', { detail: { pref: pref, theme: theme } }));
     }
 
-    function set(pref) {
+    function set(pref, button) {
         try { localStorage.setItem(KEY, pref); } catch (e) { }
-        apply(pref);
+        var theme = resolve(pref);
+        if (!button || typeof document.startViewTransition !== 'function' ||
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+            root.getAttribute('data-theme') === theme) {
+            apply(pref);
+            return;
+        }
+
+        var icon = button.querySelector('svg') || button;
+        var rect = icon.getBoundingClientRect();
+        if (!rect.width || !rect.height) {
+            apply(pref);
+            return;
+        }
+
+        var x = rect.left + rect.width / 2;
+        var y = rect.top + rect.height / 2;
+        var radius = Math.max(
+            Math.hypot(x, y),
+            Math.hypot(window.innerWidth - x, y),
+            Math.hypot(x, window.innerHeight - y),
+            Math.hypot(window.innerWidth - x, window.innerHeight - y)
+        );
+        root.style.setProperty('--theme-reveal-x', x + 'px');
+        root.style.setProperty('--theme-reveal-y', y + 'px');
+        root.style.setProperty('--theme-reveal-radius', radius + 'px');
+        root.classList.add('theme-reveal-active');
+
+        var id = ++revealId;
+        var transition = document.startViewTransition(function () { apply(pref); });
+        function clearReveal() {
+            if (id !== revealId) return;
+            root.classList.remove('theme-reveal-active');
+            root.style.removeProperty('--theme-reveal-x');
+            root.style.removeProperty('--theme-reveal-y');
+            root.style.removeProperty('--theme-reveal-radius');
+        }
+        transition.finished.then(clearReveal, clearReveal);
     }
 
     apply(getPref()); // runs in <head>: no flash of the wrong theme
@@ -43,7 +81,7 @@
 
     document.addEventListener('click', function (e) {
         var b = e.target.closest && e.target.closest('.theme-btn');
-        if (b) set(b.getAttribute('data-theme-set'));
+        if (b) set(b.getAttribute('data-theme-set'), b);
     });
     document.addEventListener('keydown', function (e) { // arrow keys move through the group
         var b = e.target.closest && e.target.closest('.theme-btn');

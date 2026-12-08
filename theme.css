@@ -90,6 +90,29 @@ body {
     transition: background-color .25s, color .25s;
 }
 
+@keyframes theme-reveal {
+    from {
+        clip-path: circle(0 at var(--theme-reveal-x) var(--theme-reveal-y));
+    }
+
+    to {
+        clip-path: circle(var(--theme-reveal-radius) at var(--theme-reveal-x) var(--theme-reveal-y));
+    }
+}
+
+::view-transition-old(root) {
+    animation: none;
+}
+
+::view-transition-new(root) {
+    animation: theme-reveal 650ms cubic-bezier(.2, .75, .25, 1) both;
+}
+
+html.theme-reveal-active,
+html.theme-reveal-active body {
+    transition: none !important;
+}
+
 /* ================= LIGHT MODE ================= */
 html[data-theme="light"] {
     background-color: #f4f4f5;

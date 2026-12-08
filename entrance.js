@@ -98,6 +98,7 @@
 
         // ---------- 1. Profile card ----------
         {
+            const themeSwitch = $('.theme-switch.theme-float', main);
             const pokes = $(':scope > div:first-child > span:first-child', profile);
             const avatarBtn = $('#avatar-trigger');
             const avatarImg = $('#profile-avatar');
@@ -107,6 +108,7 @@
             const rows = $$(':scope > div > *', grid);
             const actions = $$(':scope > div:last-child > *', profile);
 
+            gsap.set(themeSwitch, { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%' });
             gsap.set(profile, { autoAlpha: 0 });
             window.__countersLocked = true; // app.js must not touch the poke text while it morphs
             const pokesMorph = morph(pokes);
@@ -130,16 +132,18 @@
             gsap.set(actions, { y: 30, autoAlpha: 0 });
 
             const tl = gsap.timeline({ paused: true });
-            tl.to(profile, { autoAlpha: 1, duration: 0.8, ease: 'power2.out', clearProps: 'opacity,visibility' })
-                .add(pokesMorph, 0.3)
-                .add(() => { window.__countersLocked = false; if (window.renderCounters) window.renderCounters(); }, 2.9)
-                .to(sk, { autoAlpha: 0, duration: 0.4, ease: 'power1.out' }, 1.2)
-                .to(avatarImg, { autoAlpha: 1, duration: 0.5, clearProps: 'opacity,visibility' }, 1.2)
-                .add(() => sk.remove(), 1.7)
-                .add(scramble(nameEl, nameText, { chars: 'XO!#', duration: 1.5 }), 0.5)
-                .add(scramble(sub, subText, { chars: '01', speed: 0.3, duration: 2.5 }), 0.7)
-                .to(rows, { x: 0, autoAlpha: 1, duration: 0.6, ease: 'power3.out', stagger: 0.12, clearProps: CLEAR }, 0.9)
-                .to(actions, { y: 0, autoAlpha: 1, duration: 0.6, ease: 'power3.out', stagger: 0.15, clearProps: CLEAR }, 1.5);
+            tl.to(themeSwitch, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'back.out(1.7)', clearProps: CLEAR })
+                .addLabel('profileStart')
+                .to(profile, { autoAlpha: 1, duration: 0.8, ease: 'power2.out', clearProps: 'opacity,visibility' }, 'profileStart')
+                .add(pokesMorph, 'profileStart+=0.3')
+                .add(() => { window.__countersLocked = false; if (window.renderCounters) window.renderCounters(); }, 'profileStart+=2.9')
+                .to(sk, { autoAlpha: 0, duration: 0.4, ease: 'power1.out' }, 'profileStart+=1.2')
+                .to(avatarImg, { autoAlpha: 1, duration: 0.5, clearProps: 'opacity,visibility' }, 'profileStart+=1.2')
+                .add(() => sk.remove(), 'profileStart+=1.7')
+                .add(scramble(nameEl, nameText, { chars: 'XO!#', duration: 1.5 }), 'profileStart+=0.5')
+                .add(scramble(sub, subText, { chars: '01', speed: 0.3, duration: 2.5 }), 'profileStart+=0.7')
+                .to(rows, { x: 0, autoAlpha: 1, duration: 0.6, ease: 'power3.out', stagger: 0.12, clearProps: CLEAR }, 'profileStart+=0.9')
+                .to(actions, { y: 0, autoAlpha: 1, duration: 0.6, ease: 'power3.out', stagger: 0.15, clearProps: CLEAR }, 'profileStart+=1.5');
             entrance.push({ el: profile, tl });
         }
 
