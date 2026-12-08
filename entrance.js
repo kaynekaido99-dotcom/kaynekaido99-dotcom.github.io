@@ -217,7 +217,7 @@
                     n.nodeValue = '';
                 }
                 gsap.set(li, { autoAlpha: 0 });
-                return { li, tween: typeText(nodes, texts, 4, li) };
+                return { li, tween: typeText(nodes, texts, 1.5, li) };
             });
 
             const tl = gsap.timeline({ paused: true });

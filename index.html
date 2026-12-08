@@ -4,11 +4,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>kaynekaido99.dev // Portfolio</title>
+    <title>Bokie Porteza | Full-Stack Developer Portfolio</title>
+    <meta name="description"
+        content="Bokie Porteza is a full-stack developer building production-ready web apps, custom interfaces, and real-time backend systems.">
+    <link rel="canonical" href="https://kaynekaido99-dotcom.is-pinoy.dev/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Bokie Porteza">
+    <meta property="og:title" content="Bokie Porteza | Full-Stack Developer Portfolio">
+    <meta property="og:description"
+        content="Full-stack developer building production-ready web apps, custom interfaces, and real-time backend systems.">
+    <meta property="og:url" content="https://kaynekaido99-dotcom.is-pinoy.dev/">
+    <meta property="og:image" content="https://kaynekaido99-dotcom.is-pinoy.dev/social-preview.jpg">
+    <meta property="og:image:secure_url" content="https://kaynekaido99-dotcom.is-pinoy.dev/social-preview.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Bokie Porteza — Full-Stack Developer Portfolio">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bokie Porteza | Full-Stack Developer Portfolio">
+    <meta name="twitter:description"
+        content="Full-stack developer building production-ready web apps, custom interfaces, and real-time backend systems.">
+    <meta name="twitter:image" content="https://kaynekaido99-dotcom.is-pinoy.dev/social-preview.jpg">
+    <meta name="twitter:image:alt" content="Bokie Porteza — Full-Stack Developer Portfolio">
     <!-- iOS & Android Home Screen Shortcut -->
-    <link rel="apple-touch-icon" href="Photos/Avatar.png">
+    <link rel="apple-touch-icon" href="Photos/apple-touch-icon.png">
     <!-- High-Res Shortcut Icon for Android Chrome -->
-    <link rel="icon" type="avatar/png" sizes="192x192" href="Photos/Avatar.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="Photos/app-icon-192.png">
     <!-- Standard Browser Tab Icon -->
     <link rel="icon" type="image/png" sizes="32x32" href="Photos/Avatar.png">
     <link rel="manifest" href="manifest.json">
@@ -44,7 +66,7 @@
         }
     </script>
     <!-- Phosphor Icons (credentials view) -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
     <!-- Theme (System / Light / Dark): applied early to avoid a flash -->
     <script src="theme.js"></script>
     <!-- Entrance animation: hide page until start states are set (JS only) -->
@@ -162,8 +184,8 @@
                     <!-- Avatar Box -->
                     <button id="avatar-trigger" type="button" aria-label="View profile picture"
                         class="w-[195px] h-[185px] rounded-xl  flex items-center justify-center overflow-hidden shadow-inner cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400">
-                        <img id="profile-avatar" src="Avatar/avatar.png" alt="Profile Picture"
-                            class="w-full h-full object-cover">
+                        <img id="profile-avatar" src="Avatar/avatar.webp" alt="Profile Picture"
+                            class="w-full h-full object-cover" fetchpriority="high" decoding="async">
                     </button>
                 </div>
                 <div class="relative z-10">
@@ -406,7 +428,7 @@
                 </a>
 
                 <!-- Payment History Card (opens the project modal: pictures + video) -->
-                <a href="Photos/Blured.jpg" data-project-modal="payment-history" aria-haspopup="dialog"
+                <a href="Photos/Blured.webp" data-project-modal="payment-history" aria-haspopup="dialog"
                     class="p-3 bg-zinc-900/60 hover:bg-zinc-800/80 border border-zinc-800 rounded-lg flex justify-between items-center transition-colors group">
                     <div class="flex items-center gap-3">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="1.5em" height="1.5em">
@@ -507,6 +529,49 @@
                                 <path fill="#FFD43B"
                                     d="M64.69 125.95c15.53 0 14.54-.67 20.48-2.06 8.9-2.08 10.37-5.76 10.37-12.87v-9.42H64.01v-3.15h42.57c7.15 0 13.43-4.29 15.42-12.39 2.3-9.31 2.4-15.13 0-24.81-1.78-7.23-6.01-12.39-13.16-12.39h-7.79v10.7c0 8.11-7.21 15.28-15.34 15.28H54.46c-6.72 0-12.18 5.7-12.18 12.48v19.53c0 6.49 5.6 11.45 12.18 12.75 6.19 1.22 13.78 6.34 10.23 6.34zM80.06 116.77c-2.4 0-4.35-1.95-4.35-4.35s1.95-4.35 4.35-4.35 4.35 1.95 4.35 4.35-1.95 4.35-4.35 4.35z" />
                             </svg>Python
+                        </span>
+                        <!-- TypeScript -->
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-950/70 px-3 py-1.5 text-xs font-mono text-zinc-300">
+                            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+                                <rect x="4" y="4" width="120" height="120" rx="14" fill="#3178C6" />
+                                <text x="64" y="94" text-anchor="middle" font-family="Arial, sans-serif" font-size="62"
+                                    font-weight="700" fill="#fff">TS</text>
+                            </svg>
+                            <span>TypeScript</span>
+                        </span>
+
+                        <!-- PHP -->
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-950/70 px-3 py-1.5 text-xs font-mono text-zinc-300">
+                            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+                                <ellipse cx="64" cy="64" rx="60" ry="38" fill="#777BB4" />
+                                <text x="64" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="44"
+                                    font-weight="700" fill="#fff">php</text>
+                            </svg>
+                            <span>PHP</span>
+                        </span>
+
+                        <!-- Supabase -->
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-950/70 px-3 py-1.5 text-xs font-mono text-zinc-300">
+                            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+                                <polygon points="74,6 16,74 62,74 54,122 112,54 66,54" fill="#3ECF8E" />
+                            </svg>
+                            <span>Supabase</span>
+                        </span>
+
+                        <!-- MySQL -->
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-950/70 px-3 py-1.5 text-xs font-mono text-zinc-300">
+                            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+                                <g stroke="#00A3C4" stroke-width="8" stroke-linecap="round">
+                                    <ellipse cx="64" cy="30" rx="40" ry="16" />
+                                    <path d="M24 30v68c0 9 18 16 40 16s40-7 40-16V30" />
+                                    <path d="M24 64c0 9 18 16 40 16s40-7 40-16" />
+                                </g>
+                            </svg>
+                            <span>MySQL</span>
                         </span>
                         <span
                             class="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-950/70 px-3 py-1.5 text-xs font-mono text-zinc-300">
@@ -638,6 +703,55 @@
                             </svg>
                             <span>QGIS</span>
                         </span>
+                        <!-- Photoshop -->
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-950/70 px-3 py-1.5 text-xs font-mono text-zinc-300">
+                            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+                                <rect x="8" y="8" width="112" height="112" rx="22" fill="#001E36" stroke="#31A8FF"
+                                    stroke-width="8" />
+                                <text x="64" y="86" text-anchor="middle" font-family="Arial, sans-serif" font-size="58"
+                                    font-weight="700" fill="#31A8FF">Ps</text>
+                            </svg>
+                            <span>Photoshop</span>
+                        </span>
+
+                        <!-- Claude -->
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-950/70 px-3 py-1.5 text-xs font-mono text-zinc-300">
+                            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+                                <g stroke="#D97757" stroke-width="12" stroke-linecap="round">
+                                    <line x1="64" y1="14" x2="64" y2="114" />
+                                    <line x1="14" y1="64" x2="114" y2="64" />
+                                    <line x1="29" y1="29" x2="99" y2="99" />
+                                    <line x1="99" y1="29" x2="29" y2="99" />
+                                </g>
+                            </svg>
+                            <span>Claude</span>
+                        </span>
+                        <!-- React -->
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-950/70 px-3 py-1.5 text-xs font-mono text-zinc-300">
+                            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+                                <g stroke="#61DAFB" stroke-width="7">
+                                    <ellipse cx="64" cy="64" rx="54" ry="20" />
+                                    <ellipse cx="64" cy="64" rx="54" ry="20" transform="rotate(60 64 64)" />
+                                    <ellipse cx="64" cy="64" rx="54" ry="20" transform="rotate(120 64 64)" />
+                                </g>
+                                <circle cx="64" cy="64" r="9" fill="#61DAFB" />
+                            </svg>
+                            <span>React</span>
+                        </span>
+
+                        <!-- Next.js -->
+                        <span
+                            class="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-950/70 px-3 py-1.5 text-xs font-mono text-zinc-300">
+                            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+                                <circle cx="64" cy="64" r="58" fill="#000" stroke="#fff" stroke-width="6" />
+                                <text x="64" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="68"
+                                    font-weight="700" fill="#fff">N</text>
+                            </svg>
+                            <span>Next.js</span>
+                        </span>
                     </div>
                 </div>
                 <button type="button" data-gallery-open="photos" aria-haspopup="dialog"
@@ -757,7 +871,7 @@
         </section>
 
         <!-- Contact Section -->
-        <section id="contact" class="bg-[#121215] border border-zinc-800/80 rounded-xl p-6 space-y-3">
+        <section id="contact" class="bg-[#121215] border border-zinc-800/80 rounded-xl overflow-hidden p-6 space-y-3">
             <h3 class="text-sm font-mono font-semibold text-zinc-200">Get In Touch</h3>
             <div class="flex flex-wrap justify-center gap-3">
                 <a href="mailto:kaynekaido99@gmail.com"
@@ -1191,11 +1305,11 @@
         aria-hidden="true">
         <button id="avatar-lightbox-close" class="avatar-lightbox-close" type="button"
             aria-label="Close profile picture">&times;</button>
-        <img id="avatar-lightbox-image" src="avatar.png" alt="Profile Picture">
+        <img id="avatar-lightbox-image" src="Avatar/avatar.webp" alt="Profile Picture">
     </div>
 
 
-    <!-- Gallery modal: Photos / Videos compilation. Replace src="blank" with your own files. -->
+    <!-- Gallery modal: Photos / Videos compilation. -->
     <div id="gallery-modal" class="media-modal" role="dialog" aria-modal="true" aria-labelledby="gallery-title"
         aria-hidden="true">
         <div class="media-panel">
@@ -1212,51 +1326,51 @@
 
             <div class="gallery-grid" data-gallery="photos" hidden>
                 <button type="button" class="gallery-item" data-index="0" aria-label="Open photo 1: Expenses Tracker">
-                    <img src="Photos/12.jpg" alt="Expenses Tracker" loading="lazy">
+                    <img src="Photos/12.webp" alt="Expenses Tracker" loading="lazy" decoding="async">
                     <span class="gallery-badge font-mono">Expenses Tracker</span>
                 </button>
                 <button type="button" class="gallery-item" data-index="1"
                     aria-label="Open photo 2: QGIS Schools Layers">
-                    <img src="Photos/qgis.jpg" alt="QGIS Schools Layers" loading="lazy">
+                    <img src="Photos/qgis.webp" alt="QGIS Schools Layers" loading="lazy" decoding="async">
                     <span class="gallery-badge font-mono">QGIS Schools Layers</span>
                 </button>
                 <button type="button" class="gallery-item" data-index="2" aria-label="Open photo 3: Layering">
-                    <img src="Photos/Remake_Avatar.jpg" alt="Layering" loading="lazy">
+                    <img src="Photos/Remake_Avatar.webp" alt="Layering" loading="lazy" decoding="async">
                     <span class="gallery-badge font-mono">Remake Avatar</span>
                 </button>
                 <button type="button" class="gallery-item" data-index="3" aria-label="Open photo 4: Scale 790071">
-                    <img src="Photos/qgis2.jpg" alt="Scale 790071" loading="lazy">
+                    <img src="Photos/qgis2.webp" alt="Scale 790071" loading="lazy" decoding="async">
                     <span class="gallery-badge font-mono">Scale 790071</span>
                 </button>
                 <button type="button" class="gallery-item" data-index="4" aria-label="Open photo 5: Legends">
-                    <img src="Photos/qgis3.jpg" alt="Legends" loading="lazy">
+                    <img src="Photos/qgis3.webp" alt="Legends" loading="lazy" decoding="async">
                     <span class="gallery-badge font-mono">Legends</span>
                 </button>
                 <button type="button" class="gallery-item" data-index="5" aria-label="Open photo 6">
-                    <img src="Photos/qgis4.jpg" alt="Photo 6" loading="lazy">
+                    <img src="Photos/qgis4.webp" alt="Photo 6" loading="lazy" decoding="async">
                     <span class="gallery-badge font-mono">Research Locale</span>
                 </button>
                 <button type="button" class="gallery-item" data-index="5" aria-label="Open photo 6">
-                    <img src="Photos/Update 2.jpg" alt="Photo 6" loading="lazy">
+                    <img src="Photos/Update 2.webp" alt="Photo 6" loading="lazy" decoding="async">
                     <span class="gallery-badge font-mono">Output</span>
                 </button>
             </div>
 
             <div class="gallery-grid" data-gallery="videos" hidden>
                 <button type="button" class="gallery-item" data-index="0" aria-label="Open video 1">
-                    <video src="blank" type="video/mp4" preload="metadata" muted playsinline></video>
+                    <video preload="none" muted playsinline></video>
                     <span class="gallery-play" aria-hidden="true">&#9654;</span>
                 </button>
                 <button type="button" class="gallery-item" data-index="1" aria-label="Open video 2">
-                    <video src="blank" type="video/mp4" preload="metadata" muted playsinline></video>
+                    <video preload="none" muted playsinline></video>
                     <span class="gallery-play" aria-hidden="true">&#9654;</span>
                 </button>
                 <button type="button" class="gallery-item" data-index="2" aria-label="Open video 3">
-                    <video src="blank" type="video/mp4" preload="metadata" muted playsinline></video>
+                    <video preload="none" muted playsinline></video>
                     <span class="gallery-play" aria-hidden="true">&#9654;</span>
                 </button>
                 <button type="button" class="gallery-item" data-index="3" aria-label="Open video 4">
-                    <video src="blank" type="video/mp4" preload="metadata" muted playsinline></video>
+                    <video preload="none" muted playsinline></video>
                     <span class="gallery-play" aria-hidden="true">&#9654;</span>
                 </button>
             </div>

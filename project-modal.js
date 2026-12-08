@@ -15,9 +15,9 @@
             title: 'Payment History',
             subtitle: "Myra's Laundry Shop",
             items: [
-                { type: 'image', src: 'Photos/Blured.jpg', title: 'Payment History', caption: 'Payment history screen app' },
-                { type: 'image', src: 'Photos/Landing.jpg', title: 'Landing Page' },
-                { type: 'image', src: 'Photos/Login.jpg', title: 'Login form' },
+                { type: 'image', src: 'Photos/Blured.webp', title: 'Payment History', caption: 'Payment history screen app' },
+                { type: 'image', src: 'Photos/Landing.webp', title: 'Landing Page' },
+                { type: 'image', src: 'Photos/Login.webp', title: 'Login form' },
                 // Video: use the full file name (e.g. 'Videos/payment.mp4'). If you give the path WITHOUT an
                 // extension, .mp4 / .webm / .mov / .m4v are tried in that order. 'poster' is optional;
                 // without it, <same path>.jpg/.jpeg/.png/.webp is used when it exists.
@@ -32,7 +32,7 @@
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const html = document.documentElement;
     const VIDEO_EXTS = ['mp4', 'webm', 'mov', 'm4v'];
-    const IMG_EXTS = ['jpg', 'jpeg', 'png', 'webp'];
+    const IMG_EXTS = ['webp', 'jpg', 'jpeg', 'png'];
     const extOf = (s) => (s.match(/\.([a-z0-9]+)$/i) || [])[1] || '';
     const stripExt = (s) => s.replace(/\.[a-z0-9]+$/i, '');
 

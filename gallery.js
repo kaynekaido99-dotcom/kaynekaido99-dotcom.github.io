@@ -18,7 +18,6 @@
             tags: ['designinspo'],
             url: 'https://www.facebook.com/reel/1521173076246654/',
             embeddable: false, // Facebook blocks this reel from playing on other sites
-            file: 'Videos/1521173076246654.mp4', // your own copy: plays here instead (falls back to the Facebook card if the file is missing)
             thumbnail: 'VideoThumbnails/1521173076246654.avif'
         },
         {
@@ -27,7 +26,7 @@
             category: 'Content',
             tags: ['birthday'],
             url: 'https://www.facebook.com/reel/1296162862678409/',
-            thumbnail: 'VideoThumbnails/1296162862678409.jpg'
+            thumbnail: 'VideoThumbnails/1296162862678409.webp'
         },
         {
             title: 'From terminal setup to full gesture control. 💻🔥 Gesture 3D Particles System',
@@ -36,8 +35,7 @@
             tags: ['VibeCoders', 'BlockboxCLI', 'BlackboxAI', 'VSc'],
             url: 'https://www.facebook.com/reel/1035400622485143/',
             embeddable: false, // Facebook blocks this reel from playing on other sites
-            file: 'Videos/1035400622485143.mp4', // your own copy: plays here instead (falls back to the Facebook card if the file is missing)
-            thumbnail: 'VideoThumbnails/1035400622485143.jpg'
+            thumbnail: 'VideoThumbnails/1035400622485143.webp'
         },
         {
             title: "Web application interface design for Myra's Laundry Shop is officially locked in 🍳🌐🔥 (Part 1)",
@@ -45,7 +43,7 @@
             category: 'Content',
             tags: ['UX/UI Design'],
             url: 'https://www.facebook.com/reel/929360400131941/',
-            thumbnail: 'VideoThumbnails/929360400131941.jpg'
+            thumbnail: 'VideoThumbnails/929360400131941.webp'
         },
         {
             title: 'manual updates ❎️ automation update ✅️',
@@ -54,8 +52,7 @@
             tags: ['Vanilla JS'],
             url: 'https://www.facebook.com/reel/2513146219199860/',
             embeddable: false, // Facebook blocks this reel from playing on other sites
-            file: 'Videos/2513146219199860.mp4', // your own copy: plays here instead (falls back to the Facebook card if the file is missing)
-            thumbnail: 'VideoThumbnails/2513146219199860.jpg'
+            thumbnail: 'VideoThumbnails/2513146219199860.webp'
         },
         {
             title: 'Testing AI Design Hack',
@@ -63,7 +60,7 @@
             category: 'Facebook',
             tags: ['gemini', 'canva', 'SunoAI'],
             url: 'https://www.facebook.com/reel/2110659696502803/',
-            thumbnail: 'VideoThumbnails/2110659696502803.jpg',
+            thumbnail: 'VideoThumbnails/2110659696502803.webp',
             orientation: 'landscape'
         },
         {
@@ -73,8 +70,7 @@
             tags: ['vscode', 'ffmpeg', 'Xendit'],
             url: 'https://www.facebook.com/reel/1016996078127323/',
             embeddable: false, // Facebook blocks this reel from playing on other sites
-            file: 'Videos/1016996078127323.mp4', // your own copy: plays here instead (falls back to the Facebook card if the file is missing)
-            thumbnail: 'VideoThumbnails/1016996078127323.jpg',
+            thumbnail: 'VideoThumbnails/1016996078127323.webp',
             orientation: 'landscape'
         },
         {
