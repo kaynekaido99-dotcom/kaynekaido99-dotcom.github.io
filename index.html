@@ -781,8 +781,36 @@
             </div>
         </div>
 
+        <!-- GitHub Activity -->
+        <section id="github-activity" class="bg-[#121215] border border-zinc-800/80 rounded-xl p-6 space-y-4">
+            <div class="flex justify-between items-center border-b border-zinc-800 pb-3">
+                <h2 class="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-500 mb-4">GitHub activity
+                </h2>
+                <a href="https://github.com/kaynekaido99-dotcom" target="_blank" rel="noopener noreferrer"
+                    class="text-xs text-zinc-500 hover:text-zinc-300 transition-colors">View profile &nearrow;</a>
+            </div>
+            <p id="github-contribution-summary" class="text-xs text-zinc-400" role="status" aria-live="polite">
+                Loading contribution activity...
+            </p>
+            <div class="overflow-x-auto pb-2" tabindex="0" aria-label="Scrollable GitHub contribution calendar">
+                <div id="github-contribution-months" class="github-contribution-months" aria-hidden="true"></div>
+                <div id="github-contribution-calendar" class="github-contribution-calendar" role="img"
+                    aria-label="GitHub contribution heatmap for kaynekaido99-dotcom"></div>
+            </div>
+            <div class="flex items-center justify-end gap-1 text-[10px] text-zinc-500" aria-hidden="true">
+                <span class="mr-1">Less</span>
+                <span class="github-contribution-day" data-level="0"></span>
+                <span class="github-contribution-day" data-level="1"></span>
+                <span class="github-contribution-day" data-level="2"></span>
+                <span class="github-contribution-day" data-level="3"></span>
+                <span class="github-contribution-day" data-level="4"></span>
+                <span class="ml-1">More</span>
+            </div>
+            <p id="github-contribution-updated" class="text-right text-[10px] text-zinc-600"></p>
+        </section>
+
         <!-- Socials Grid Box -->
-        <div class="bg-[#121215] border border-zinc-800/80 rounded-xl p-6">
+        <div id="socials" class="bg-[#121215] border border-zinc-800/80 rounded-xl p-6">
             <h2 class="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-500 mb-4">Socials Links</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <!-- GitHub Card -->
@@ -1456,6 +1484,7 @@
     <script src="local-config.js"></script>
     <script src="app.js?v=5"></script>
     <script src="entrance.js?v=5"></script>
+    <script src="github-activity.js?v=1"></script>
     <script src="gallery.js"></script>
     <script src="resume.js"></script>
     <script src="playground.js"></script>

@@ -84,7 +84,12 @@
         const main = $('main');
         if (!main) { root.classList.remove('anim-pending'); return; }
         root.classList.add('anim-run'); // stop off-screen slides from causing a horizontal scrollbar
-        const [profile, projects, socials, about, contact] = Array.from(main.children);
+        const profile = $('#profile', main);
+        const projects = $('#projects', main);
+        const socials = $('#socials', main);
+        const githubActivity = $('#github-activity', main);
+        const about = $('#about', main);
+        const contact = $('#contact', main);
         const entrance = []; // { el, tl }
 
         // ---------- Header ----------
@@ -198,7 +203,22 @@
             entrance.push({ el: socials, tl });
         }
 
-        // ---------- 4. About ----------
+        // ---------- 4. GitHub activity ----------
+        {
+            const h2 = $('h2', githubActivity);
+            const graph = $('#github-contribution-calendar', githubActivity);
+            gsap.set(githubActivity, { autoAlpha: 0 });
+            const h2Morph = morph(h2);
+            gsap.set(graph, { y: 18, autoAlpha: 0 });
+
+            const tl = gsap.timeline({ paused: true });
+            tl.to(githubActivity, { autoAlpha: 1, duration: 0.7, ease: 'power2.out', clearProps: 'opacity,visibility' })
+                .add(h2Morph, 0.2)
+                .to(graph, { y: 0, autoAlpha: 1, duration: 0.6, ease: 'power3.out', clearProps: CLEAR }, 0.6);
+            entrance.push({ el: githubActivity, tl });
+        }
+
+        // ---------- 5. About ----------
         {
             const greeting = $('#greeting-text', about);
             const items = $$('ul > li', about);
@@ -231,7 +251,7 @@
             entrance.push({ el: about, tl });
         }
 
-        // ---------- 5. Contact ----------
+        // ---------- 6. Contact ----------
         {
             const h3 = $('h3', contact);
             const buttons = $$('.flex > a', contact);
