@@ -409,6 +409,26 @@ html[data-theme="light"] .theme-keep-dark [class*="text-zinc-400"] {
     color: #a1a1aa !important;
 }
 
+html[data-theme="light"] .github-contribution-day[data-level="0"] {
+    background-color: #e4e4e7;
+}
+
+html[data-theme="light"] .github-contribution-day[data-level="1"] {
+    background-color: #a1a1aa;
+}
+
+html[data-theme="light"] .github-contribution-day[data-level="2"] {
+    background-color: #71717a;
+}
+
+html[data-theme="light"] .github-contribution-day[data-level="3"] {
+    background-color: #52525b;
+}
+
+html[data-theme="light"] .github-contribution-day[data-level="4"] {
+    background-color: #27272a;
+}
+
 /* Light-mode styling for the photos gallery and its launch button. */
 html[data-theme="light"] .media-panel {
     background-color: #fff !important;
