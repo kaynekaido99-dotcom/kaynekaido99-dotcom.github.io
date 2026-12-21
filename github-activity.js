@@ -7,37 +7,46 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!summary || !months || !calendar || !updated) return;
 
     try {
-        let response = await fetch('public/github-contributions.json', { cache: 'no-store' });
-        let isLiveFallback = false;
-        if (response.status === 404) {
-            response = await fetch('https://github-contributions-api.jogruber.de/v4/kaynekaido99-dotcom?y=last', {
-                cache: 'no-store'
-            });
-            isLiveFallback = true;
-        }
-        if (!response.ok) {
-            throw new Error(`Contribution data request failed: ${response.status}`);
-        }
-
-        const data = await response.json();
+        const year = new Date().getUTCFullYear();
+        let data;
         let days;
         let totalContributions;
         let period;
-        if (isLiveFallback) {
-            if (!Array.isArray(data.contributions) || !Number.isInteger(data.total?.lastYear)) {
+        let isLiveData = false;
+
+        try {
+            const response = await fetch(`https://github-contributions-api.jogruber.de/v4/kaynekaido99-dotcom?y=${year}`, {
+                cache: 'no-store'
+            });
+            if (!response.ok) {
+                throw new Error(`Live contribution data request failed: ${response.status}`);
+            }
+
+            data = await response.json();
+            if (!Array.isArray(data.contributions) || !Number.isInteger(data.total?.[year])) {
                 throw new Error('Live contribution data has an invalid format.');
             }
+
             days = data.contributions.map((day) => ({
                 date: day.date,
                 contributionCount: day.count,
                 level: day.level
             }));
-            totalContributions = data.total.lastYear;
-            period = 'in the last year';
-        } else {
-            if (!Number.isInteger(data.year) || !Number.isInteger(data.totalContributions) || !Array.isArray(data.weeks)) {
-                throw new Error('Contribution data has an invalid format.');
+            totalContributions = data.total[year];
+            period = `in ${year}`;
+            isLiveData = true;
+        } catch (error) {
+            console.warn('Live GitHub contribution data is unavailable; using the saved snapshot.', error);
+            const response = await fetch('public/github-contributions.json', { cache: 'no-store' });
+            if (!response.ok) {
+                throw new Error(`Saved contribution data request failed: ${response.status}`);
             }
+
+            data = await response.json();
+            if (!Number.isInteger(data.year) || !Number.isInteger(data.totalContributions) || !Array.isArray(data.weeks)) {
+                throw new Error('Saved contribution data has an invalid format.');
+            }
+
             days = data.weeks.flatMap((week) => {
                 if (!week || !Array.isArray(week.contributionDays)) {
                     throw new Error('Contribution data contains an invalid week.');
@@ -113,7 +122,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (!Number.isNaN(updatedAt.getTime())) {
                 updated.textContent = `Updated ${updatedAt.toLocaleString()}`;
             }
-        } else if (isLiveFallback) {
+        } else if (isLiveData) {
             updated.textContent = 'Live public GitHub activity';
         }
     } catch (error) {
